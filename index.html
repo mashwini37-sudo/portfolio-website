@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashwini M K — AI & Data Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #12121a;
+    --bg-panel: #191924;
+    --bg-panel-2: #1f1f2c;
+    --line: #2c2c3c;
+    --ink: #e9e6df;
+    --ink-dim: #a3a0ad;
+    --ink-faint: #6d6a79;
+    --amber: #c9982f;
+    --amber-soft: #e8c878;
+    --sage: #7a9b7e;
+    --max: 920px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--amber); color:#12121a; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 28px; }
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:500; letter-spacing:-0.01em; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  /* ---------- NAV ---------- */
+  nav{ position:sticky; top:0; z-index:50; background:rgba(18,18,26,0.88); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  nav .wrap{ display:flex; justify-content:space-between; align-items:center; height:56px; }
+  .nav-name{ font-family:'Fraunces', serif; font-size:17px; }
+  .nav-links{ display:flex; gap:26px; }
+  .nav-links a{ font-size:14px; color:var(--ink-dim); transition:color .15s; }
+  .nav-links a:hover{ color:var(--amber-soft); }
+
+  /* ---------- HERO ---------- */
+  header.hero{ padding:70px 0 60px; border-bottom:1px solid var(--line); }
+  .hero-grid{ display:grid; grid-template-columns:auto 1fr; gap:36px; align-items:center; }
+  .avatar{
+    width:132px; height:132px; border-radius:50%;
+    background:linear-gradient(160deg, var(--bg-panel-2), var(--bg-panel));
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden; flex-shrink:0;
+  }
+  .avatar img{ width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+  .eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--sage); margin-bottom:14px; }
+  .hero h1{ font-size:36px; line-height:1.15; color:var(--ink); }
+  .hero p.lede{ margin-top:16px; color:var(--ink-dim); max-width:56ch; font-size:16px; }
+  .hero-actions{ display:flex; gap:14px; margin-top:24px; flex-wrap:wrap; }
+  .btn{ font-family:'IBM Plex Mono', monospace; font-size:13.5px; padding:11px 18px; border-radius:3px; border:1px solid var(--line); color:var(--ink); transition:border-color .15s, color .15s; }
+  .btn.primary{ background:var(--amber); color:#161613; border-color:var(--amber); font-weight:500; }
+  .btn.primary:hover{ background:var(--amber-soft); border-color:var(--amber-soft); }
+  .btn:not(.primary):hover{ border-color:var(--amber); color:var(--amber-soft); }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:60px 0; border-bottom:1px solid var(--line); }
+  .sec-head{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:34px; }
+  .sec-head h2{ font-size:25px; }
+  .sec-num{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--ink-faint); }
+
+  /* ---------- PROJECTS ---------- */
+  .project{ display:grid; grid-template-columns:210px 1fr; gap:32px; padding:26px 0; border-top:1px solid var(--line); }
+  .project:first-of-type{ border-top:none; }
+  .project-meta{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-faint); line-height:1.9; }
+  .project h3{ font-size:19px; margin-bottom:10px; color:var(--ink); }
+  .project p{ color:var(--ink-dim); font-size:15px; max-width:58ch; }
+  .project .stack{ margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
+  .stack span{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--sage); border:1px solid var(--line); border-radius:20px; padding:3px 10px; }
+  .project .links{ margin-top:14px; }
+  .project .links a{ font-size:13px; color:var(--amber-soft); border-bottom:1px solid transparent; }
+  .project .links a:hover{ border-color:var(--amber-soft); }
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp-row{ display:grid; grid-template-columns:180px 1fr; gap:24px; padding:20px 0; border-top:1px solid var(--line); }
+  .exp-row:first-of-type{ border-top:none; }
+  .exp-when{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--ink-faint); padding-top:2px; }
+  .exp-row h3{ font-size:17px; font-family:'Inter'; font-weight:600; color:var(--ink); }
+  .exp-row .role{ color:var(--ink-dim); font-size:14px; margin-top:2px; }
+  .exp-row ul{ margin-top:10px; padding-left:18px; color:var(--ink-dim); font-size:14px; }
+  .exp-row li{ margin-top:4px; }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-row{ display:grid; grid-template-columns:180px 1fr; gap:24px; padding:16px 0; border-top:1px solid var(--line); }
+  .edu-row:first-of-type{ border-top:none; }
+  .edu-when{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--ink-faint); }
+  .edu-row h3{ font-size:16px; font-family:'Inter'; font-weight:600; }
+  .edu-row .detail{ color:var(--ink-dim); font-size:14px; margin-top:2px; }
+
+  /* ---------- SKILLS / CERTS ---------- */
+  .skills-grid{ display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  .skill-group h4{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--sage); text-transform:uppercase; letter-spacing:.06em; margin-bottom:14px; }
+  .skill-group ul{ list-style:none; }
+  .skill-group li{ font-size:14.5px; color:var(--ink-dim); padding:8px 0; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; }
+  .skill-group li:first-child{ border-top:none; }
+  .skill-group li .cat{ color:var(--ink-faint); font-family:'IBM Plex Mono', monospace; font-size:11.5px; flex-shrink:0; }
+  .cert-list{ margin-top:44px; }
+  .cert-list h4{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--sage); text-transform:uppercase; letter-spacing:.06em; margin-bottom:16px; }
+  .cert-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  .cert-card{ background:var(--bg-panel); border:1px solid var(--line); border-radius:5px; overflow:hidden; cursor:pointer; transition:border-color .15s; }
+  .cert-card:hover{ border-color:var(--amber); }
+  .cert-card img{ width:100%; height:130px; object-fit:cover; display:block; background:var(--bg-panel-2); }
+  .cert-card .cert-name{ font-size:13px; color:var(--ink-dim); padding:10px 12px 12px; }
+  .cert-card .cert-name .issuer{ display:block; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-faint); margin-top:3px; }
+  .cert-note{ font-size:13px; color:var(--ink-dim); margin-top:14px; }
+
+  .lightbox{ position:fixed; inset:0; background:rgba(10,10,14,0.92); display:none; align-items:center; justify-content:center; z-index:100; padding:32px; cursor:zoom-out; }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:min(720px, 100%); max-height:88vh; border-radius:4px; border:1px solid var(--line); }
+
+  /* ---------- CONTACT ---------- */
+  .contact{ border-bottom:none; padding-bottom:80px; }
+  .contact h2{ font-size:28px; max-width:16ch; margin-bottom:20px; }
+  .contact-links{ display:flex; gap:24px; flex-wrap:wrap; margin-top:8px; }
+  .contact-links a{ font-family:'IBM Plex Mono', monospace; font-size:14px; color:var(--amber-soft); border-bottom:1px solid var(--line); padding-bottom:2px; }
+  .contact-links a:hover{ border-color:var(--amber-soft); }
+
+  footer{ padding:24px 0; }
+  footer .wrap{ display:flex; justify-content:space-between; font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-faint); }
+
+  @media (max-width:720px){
+    .hero-grid{ grid-template-columns:1fr; text-align:left; }
+    .avatar{ width:96px; height:96px; }
+    .hero h1{ font-size:29px; }
+    .project{ grid-template-columns:1fr; gap:12px; }
+    .exp-row, .edu-row{ grid-template-columns:1fr; gap:6px; }
+    .skills-grid{ grid-template-columns:1fr; gap:28px; }
+    .cert-grid{ grid-template-columns:1fr 1fr; }
+    .nav-links{ gap:16px; }
+  }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-name">Ashwini M K</div>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="avatar">
+      <img src="c:\Users\lenovo\Downloads\profile pic.jpeg" alt="Ashwini M K">
+    </div>
+    <div>
+      <div class="eyebrow">// b.tech ai &amp; data science — j.n.n institute of engineering, chennai</div>
+      <h1>Ashwini M K</h1>
+      <p class="lede">AI &amp; Data Science student with hands-on work in Python, Java, SQL, machine learning, and data analysis. Seeking to apply technical and problem-solving skills to real engineering work.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://github.com/mashwini37-sudo" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://linkedin.com/in/ashwini-m-k-08090a293" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Projects</h2>
+      <span class="sec-num">01 / two shown</span>
+    </div>
+
+    <div class="project">
+      <div class="project-meta">
+        <div>Individual project</div>
+        <div>10,000+ records</div>
+      </div>
+      <div>
+        <h3>Anomaly Detection in IoT Sensor Data</h3>
+        <p>An unsupervised anomaly detection pipeline using Isolation Forest on over 10,000 industrial IoT sensor records. Evaluated with a confusion matrix and precision/recall analysis on an imbalanced dataset.</p>
+        <div class="stack"><span>Python</span><span>scikit-learn</span><span>Pandas</span><span>Isolation Forest</span></div>
+        <div class="links"><a href="https://github.com/mashwini37-sudo" target="_blank" rel="noopener">View repo ↗</a></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-meta">
+        <div>Individual project</div>
+        <div>5 sorting + 4 graph algos</div>
+      </div>
+      <div>
+        <h3>Sorting &amp; Pathfinding Algorithm Visualizer</h3>
+        <p>An interactive visualizer covering five sorting algorithms and four graph-search algorithms, built in vanilla JavaScript, then extended into a full-stack app with a Node.js/Express REST API and a persistent leaderboard.</p>
+        <div class="stack"><span>JavaScript</span><span>HTML/CSS</span><span>Node.js</span><span>Express</span></div>
+        <div class="links"><a href="https://github.com/mashwini37-sudo" target="_blank" rel="noopener">View repo ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Experience</h2>
+      <span class="sec-num">02</span>
+    </div>
+
+    <div class="exp-row">
+      <div class="exp-when mono">May – Jun 2026</div>
+      <div>
+        <h3>ALKJ Technologies</h3>
+        <div class="role">Web Development Intern · Chennai</div>
+        <ul>
+          <li>Learned and applied HTML, CSS, and JavaScript to build responsive web page layouts.</li>
+          <li>Studied backend development fundamentals using Node.js and Express.js.</li>
+          <li>Worked with MongoDB for database design and CRUD operations.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-row">
+      <div class="exp-when mono">May – Jun 2025</div>
+      <div>
+        <h3>8Queen Technologies</h3>
+        <div class="role">Data Analyst Intern · Chennai</div>
+        <ul>
+          <li>Gained hands-on experience in data cleaning and analysis using Python and SQL.</li>
+          <li>Assisted in building Power BI dashboards for business reporting.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-row">
+      <div class="exp-when mono">Jun 2024</div>
+      <div>
+        <h3>DLK Technologies</h3>
+        <div class="role">Python Intern · Chennai</div>
+        <ul>
+          <li>Built and debugged Python scripts using loops, functions, and OOP principles.</li>
+          <li>Incorporated mentor code-review feedback to improve code quality and readability.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Education</h2>
+      <span class="sec-num">03</span>
+    </div>
+    <div class="edu-row">
+      <div class="edu-when mono">2023 – 2027</div>
+      <div>
+        <h3>J.N.N Institute of Engineering, Chennai</h3>
+        <div class="detail">B.Tech, Artificial Intelligence &amp; Data Science · CGPA 8.60</div>
+      </div>
+    </div>
+    <div class="edu-row">
+      <div class="edu-when mono">2022 – 2023</div>
+      <div>
+        <h3>Alpha Matric Hr. Sec. School, Chennai</h3>
+        <div class="detail">HSLC (Class XII) · 66.7%</div>
+      </div>
+    </div>
+    <div class="edu-row">
+      <div class="edu-when mono">2020 – 2021</div>
+      <div>
+        <h3>Alpha Mat. Hr. Sec. School, Chennai</h3>
+        <div class="detail">SSLC (Class X) · CGPA 10.0</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Skills &amp; Certifications</h2>
+      <span class="sec-num">04</span>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Technical Skills</h4>
+        <ul>
+          <li><span>HTML5, CSS3, JavaScript</span><span class="cat">Frontend</span></li>
+          <li><span>Python (basics), Java (basics), Node.js, Express.js</span><span class="cat">Backend</span></li>
+          <li><span>MySQL, MongoDB</span><span class="cat">Databases</span></li>
+          <li><span>AWS, GitHub</span><span class="cat">Cloud &amp; DevOps</span></li>
+          <li><span>ML Fundamentals, Generative AI</span><span class="cat">AI / ML</span></li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Soft Skills</h4>
+        <ul>
+          <li><span>Teamwork &amp; Leadership</span></li>
+          <li><span>Communication</span></li>
+          <li><span>Critical Thinking</span></li>
+          <li><span>Adaptability</span></li>
+          <li><span>Problem Solving</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cert-list">
+      <h4>Certifications &amp; Training</h4>
+      <div class="cert-grid">
+        <div class="cert-card" onclick="openLightbox(this)">
+          <img src="c:\Users\lenovo\Downloads\AWS .png" alt="AWS Certified Cloud Practitioner">
+          <div class="cert-name">AWS Certified Cloud Practitioner<span class="issuer">AWS</span></div>
+        </div>
+        <div class="cert-card" onclick="openLightbox(this)">
+          <img src="c:\Users\lenovo\Downloads\ORACLE.png" alt="Oracle AI and Machine Learning">
+          <div class="cert-name">AI &amp; Machine Learning in Java<span class="issuer">Oracle Academy</span></div>
+        </div>
+        <div class="cert-card" onclick="openLightbox(this)">
+          <img src="c:\Users\lenovo\Downloads\GEN AI.png" alt="Introduction to Generative AI">
+          <div class="cert-name">Fundamentals of Generative AI<span class="issuer">Sawit-AI Learnathon</span></div>
+        </div>
+        <div class="cert-card" onclick="openLightbox(this)">
+          <img src="c:\Users\lenovo\Downloads\NPTEL CC.png" alt="NPTEL Cloud Computing">
+          <div class="cert-name">Cloud Computing<span class="issuer">NPTEL · IIT Kharagpur</span></div>
+        </div>
+        <div class="cert-card" onclick="openLightbox(this)">
+          <img src="c:\Users\lenovo\Downloads\IOT.png" alt="NPTEL Introduction to IoT">
+          <div class="cert-name">Introduction to IoT<span class="issuer">NPTEL · IIT Kharagpur</span></div>
+        </div>
+        <div class="cert-card" onclick="openLightbox(this)">
+          <img src="c:\Users\lenovo\Downloads\JAVA PIC - Copy.png" alt="NPTEL Programming in Java">
+          <div class="cert-name">Programming in Java<span class="issuer">NPTEL · IIT Kharagpur</span></div>
+        </div>
+      </div>
+      <p class="cert-note">Also completed: Deloitte Cyber Job Simulation. Click a certificate to view it full size.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's build something.</h2>
+    <p style="color:var(--ink-dim); max-width:48ch;">Open to opportunities in AI/ML, data analysis, and full-stack development.</p>
+    <div class="contact-links">
+      <a href="tel:+919384463127">+91 93844 63127</a>
+      <a href="mailto:mashwini37@jnn.edu.in">mashwini37@jnn.edu.in</a>
+      <a href="https://github.com/mashwini37-sudo" target="_blank" rel="noopener">github.com/mashwini37-sudo</a>
+      <a href="https://linkedin.com/in/ashwini-m-k-08090a293" target="_blank" rel="noopener">linkedin.com/in/ashwini-m-k</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Ashwini M K</span>
+    <span>built 2026</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="Certificate">
+</div>
+<script>
+  function openLightbox(cardEl){
+    var img = cardEl.querySelector('img');
+    document.getElementById('lightbox-img').src = img.src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox(){
+    document.getElementById('lightbox').classList.remove('open');
+  }
+</script>
+
+</body>
+</html>
